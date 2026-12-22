@@ -18,6 +18,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import cureXLogo from './assets/cureXlogo.png';
 
 type ThemeMode = 'dark' | 'light';
 
@@ -163,7 +164,11 @@ export default function Curex() {
       <header className="topbar">
         <div className="topbar-inner">
           <a href="#" className="wordmark" aria-label="cureX home">
-            cure<span>X</span>
+            <img src={cureXLogo} alt="cureX logo" className="brand-logo" />
+            <span className="brand-text">
+              <span className="brand-cure">cure</span>
+              <span className="brand-x">X</span>
+            </span>
             <span className="version">v0.1.0</span>
           </a>
           <nav aria-label="Main navigation">
@@ -184,7 +189,7 @@ export default function Curex() {
               <span className="status-dot" aria-hidden="true" /> A RUST COMMAND-LINE BACKUP TOOL
             </div>
             <h1>
-              Change less.<br />Verify <span>everything.</span>
+              Change less.<br />Verify <span className="gold-text">everything.</span>
             </h1>
             <p className="hero-description">
               Sync one directory into another. Copy only the chunks that changed. Check every file before replacing it.
@@ -197,7 +202,7 @@ export default function Curex() {
                 Read the field guide <ArrowDown size={15} aria-hidden="true" />
               </a>
             </div>
-            <div className="build-command">
+            <div className="build-command glass-panel">
               <span className="prompt-symbol" aria-hidden="true">$</span>
               <code>cargo build --release --locked</code>
               <CopyButton text="cargo build --release --locked" />
@@ -208,7 +213,7 @@ export default function Curex() {
           </div>
 
           <div className="preview-wrap hero-stagger hero-stagger-delay">
-            <div className="terminal-card">
+            <div className="terminal-card glass-panel">
               <div className="terminal-top">
                 <div className="terminal-label">
                   <Terminal size={15} aria-hidden="true" />
@@ -272,7 +277,7 @@ export default function Curex() {
           </div>
         </section>
 
-        <div className="principles reveal-section" role="list" aria-label="Core guarantees">
+        <div className="principles glass-strip reveal-section" role="list" aria-label="Core guarantees">
           <span role="listitem"><Layers size={17} aria-hidden="true" /> Fixed-size chunks</span>
           <span role="listitem"><Fingerprint size={17} aria-hidden="true" /> BLAKE3 hashing</span>
           <span role="listitem"><ShieldCheck size={17} aria-hidden="true" /> Verified replacement</span>
@@ -287,23 +292,23 @@ export default function Curex() {
 
         <Chapter number="01" id="how-it-works" title="How it works" intro="A deliberate path from source to destination.">
           <div className="three-cards">
-            <article className="info-card">
+            <article className="info-card glass-panel">
               <div className="card-top"><Layers size={19} aria-hidden="true" /><span>01 / SPLIT</span></div>
               <h3>Break it into chunks.</h3>
               <p>Files are split into fixed-size chunks, 1 MiB by default. Each chunk gets a BLAKE3 hash.</p>
             </article>
-            <article className="info-card">
+            <article className="info-card glass-panel">
               <div className="card-top"><Fingerprint size={19} aria-hidden="true" /><span>02 / COMPARE</span></div>
               <h3>Find what changed.</h3>
               <p>Both directories are read and hashed on every run. Only changed source chunks are transferred.</p>
             </article>
-            <article className="info-card">
+            <article className="info-card glass-panel">
               <div className="card-top"><ShieldCheck size={19} aria-hidden="true" /><span>03 / VERIFY</span></div>
               <h3>Check. Then replace.</h3>
               <p>A temporary copy is patched and hash-checked before being renamed into place.</p>
             </article>
           </div>
-          <div className="inline-note">
+          <div className="inline-note glass-panel">
             <Command size={15} aria-hidden="true" />
             <span>Three commands, one workflow.</span>
             <code>init → sync → verify</code>
@@ -312,14 +317,14 @@ export default function Curex() {
 
         <Chapter number="02" id="safety" title="Safety, by design." intro="The destination is protected. Destructive actions are explicit.">
           <div className="two-cards">
-            <article className="info-card safety-card">
+            <article className="info-card safety-card glass-panel">
               <ShieldCheck size={21} aria-hidden="true" />
               <div>
                 <h3>Prepare before you write.</h3>
                 <p>Sync only writes into a directory prepared with <code>init</code>. Nested source and destination directories are refused. Symlinks are neither followed nor copied.</p>
               </div>
             </article>
-            <article className="info-card safety-card">
+            <article className="info-card safety-card glass-panel">
               <Check size={21} aria-hidden="true" />
               <div>
                 <h3>Deletion is your decision.</h3>
@@ -327,7 +332,7 @@ export default function Curex() {
               </div>
             </article>
           </div>
-          <div className="safety-strip">
+          <div className="safety-strip glass-panel">
             <span className="status-dot" aria-hidden="true" />
             <p>Each file is built as a temporary copy, hash-checked, then renamed into place.</p>
             <span>VERIFY FIRST.</span>
@@ -335,7 +340,7 @@ export default function Curex() {
         </Chapter>
 
         <Chapter number="03" id="benchmarks" title="Measured. Not promised." intro="Real runs, with the context left in.">
-          <div className="benchmark-panel">
+          <div className="benchmark-panel glass-panel">
             <div className="benchmark-context">
               <span className="small-label">TEST ENVIRONMENT</span>
               <p>1 GiB random data · one file · two runs</p>
@@ -373,7 +378,7 @@ export default function Curex() {
         </Chapter>
 
         <Chapter number="04" id="limits" title="Know the boundaries." intro="What it supports. What it doesn’t promise.">
-          <div className="os-panel">
+          <div className="os-panel glass-panel">
             <div className="os-heading">
               <h3>OS support</h3>
               <span className="small-label">REQUESTED COPY PATHS, NOT GUARANTEES</span>
@@ -412,7 +417,7 @@ export default function Curex() {
 
           <div className="limits-grid">
             {limits.map(([title, detail]) => (
-              <article key={title}>
+              <article key={title} className="glass-panel">
                 <span aria-hidden="true">↗</span>
                 <div>
                   <h3>{title}</h3>
@@ -445,14 +450,14 @@ export default function Curex() {
                     ? 'Use PowerShell. Install the Visual Studio C++ Build Tools requested by rustup.'
                     : 'Run these commands from the cureX source directory.'}
                 </div>
-                <div className="quick-code">
+                <div className="quick-code glass-panel">
                   <div className="quick-code-header">
                     <span>01 <span>BUILD &amp; EXPLORE</span></span>
                     <CopyButton text={quickCommand} label="Copy quickstart build commands" />
                   </div>
                   <pre>{quickCommand}</pre>
                 </div>
-                <div className="quick-code">
+                <div className="quick-code glass-panel">
                   <div className="quick-code-header">
                     <span>02 <span>PREVIEW, SYNC &amp; VERIFY</span></span>
                     <CopyButton text={runCommand} label="Copy sync commands" />
@@ -481,17 +486,17 @@ export default function Curex() {
             <h2 id="about-title">Hi, I’m Elipenda.</h2>
             <p>I built cureX, a Rust tool that syncs large folders by copying only the data that changed, and checks every file before replacing it.</p>
             <div className="contact-links">
-              <a href="mailto:mzirayelipenda18@gmail.com">
+              <a href="mailto:mzirayelipenda18@gmail.com" className="glass-panel">
                 <Mail size={17} aria-hidden="true" />
                 <span><strong>Email me</strong><span>mzirayelipenda18@gmail.com</span></span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-              <a href="https://github.com/DtronicE" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/DtronicE" target="_blank" rel="noopener noreferrer" className="glass-panel">
                 <Github size={17} aria-hidden="true" />
                 <span><strong>Find me on GitHub</strong><span>@DtronicE</span></span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-              <a href="https://wa.me/255748549365" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/255748549365" target="_blank" rel="noopener noreferrer" className="glass-panel">
                 <MessageCircle size={17} aria-hidden="true" />
                 <span><strong>Chat on WhatsApp</strong><span>0748549365 · Tanzania (+255)</span></span>
                 <ArrowUpRight size={15} aria-hidden="true" />
@@ -503,10 +508,16 @@ export default function Curex() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <a href="#" className="wordmark">cure<span>X</span></a>
+          <a href="#" className="wordmark">
+            <img src={cureXLogo} alt="cureX logo" className="brand-logo brand-logo-sm" />
+            <span className="brand-text">
+              <span className="brand-cure">cure</span>
+              <span className="brand-x">X</span>
+            </span>
+          </a>
           <p>Change less. Verify everything.</p>
           <span className="footer-version">v0.1.0 / BUILT WITH RUST</span>
-          <div className="theme-picker" role="group" aria-label="Site monochrome theme">
+          <div className="theme-picker" role="group" aria-label="Site theme">
             {(['dark', 'light'] as const).map((value) => (
               <button
                 key={value}
