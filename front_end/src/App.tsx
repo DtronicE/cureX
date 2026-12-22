@@ -18,7 +18,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import cureXLogo from './assets/cureXlogo.png';
+import cureXLogo from './assets/cureXlogo.jpeg';
 
 type ThemeMode = 'dark' | 'light';
 
