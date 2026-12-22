@@ -1,0 +1,8 @@
+[
+  { "label": "1. Test", "command": "cargo test" },
+  { "label": "2. Lint", "command": "cargo clippy --all-targets -- -D warnings" },
+  { "label": "3. Build release", "command": "cargo build --release --locked" },
+  { "label": "4. Demo (macOS/Linux)", "command": "sh scripts/demo.sh" },
+  { "label": "4. Demo (Windows)", "command": "powershell -ExecutionPolicy Bypass -File scripts/demo.ps1" },
+  { "label": "5. Benchmark 1 GiB (macOS/Linux)", "command": "bash scripts/bench.sh 1024" }
+]
