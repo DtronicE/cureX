@@ -55,3 +55,8 @@ Source is in `front_end/` (`npm install`, then `npm run dev`). The built page is
 
 Elipenda - [GitHub](https://github.com/DtronicE) -
 [Email](mailto:mzirayelipenda18@gmail.com) - [WhatsApp](https://wa.me/255748549365)
+**Destination:** Currently syncs between local and mounted filesystem paths (e.g., internal directories, external USB/NVMe drives, or mounted NAS/SMB shares). Remote object storage / SSH transports are not built in yet.
+
+```bash
+curex sync <SOURCE_DIR> <DEST_DIR>
+```
